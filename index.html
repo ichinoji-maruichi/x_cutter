@@ -271,7 +271,7 @@ ol.steps{margin:10px 0 0;padding-left:20px;font-size:12px;color:var(--text-2);li
 
 <footer>
   <p>Ｘカッター / <a href="https://ichinoji-maruichi.github.io/" target="_blank" rel="noopener">マルイチソフト</a> — 画像はすべてブラウザ内で処理され、どこにも送信されません。</p>
-  <p>本ツールは2026年8月26日時点のXの表示仕様をもとに作られています。Xの仕様は予告なく変更されるため、以降の動作・見え方は保証できません。投稿前にご自身で表示を確認してください。</p>
+  <p>本ツールは2026年8月27日時点のXの表示仕様をもとに作られています。Xの仕様は予告なく変更されるため、以降の動作・見え方は保証できません。投稿前にご自身で表示を確認してください。</p>
 </footer>
 
 <input type="file" id="file" accept="image/*" hidden>
@@ -289,8 +289,8 @@ const fmtEl=$("#fmt"),qEl=$("#quality"),qvEl=$("#qv"),qRow=$("#qRow");
 const frameInfo=$("#frameInfo"),outInfo=$("#outInfo"),ratioWarn=$("#ratioWarn");
 const ratioArea=$("#ratioArea"),modeHint=$("#modeHint");
 
-/* Xのサムネイルはこれより横長だと左右が切られる（2026-08時点の実測値） */
-const LIMIT_AR=5/4;
+/* Xのサムネイルはこれより横長だと左右が切られる（2026-08-27時点の実測値） */
+const LIMIT_W=20,LIMIT_H=17,LIMIT_AR=LIMIT_W/LIMIT_H;
 
 let img=null,src=null,flipped=false,baseName="image";
 let N=3,ratio={w:2,h:3},lock=false,gap=0;
@@ -649,7 +649,7 @@ function updateWarn(){
   const lost=Math.round((1-LIMIT_AR/ar)*1000)/10;
   ratioWarn.classList.add("on");
   ratioWarn.textContent="1枚あたりが約 "+(Math.round(ar*100)/100)+":1 と横長です。"+
-    "Xのサムネイルは 5:4 くらいまでしかそのまま表示されないため、各画像の左右あわせて約 "+lost+
+    "Xのサムネイルは "+LIMIT_W+":"+LIMIT_H+" くらいまでしかそのまま表示されないため、各画像の左右あわせて約 "+lost+
     "% が切られ、絵がつながらない可能性があります。もっと縦長になるよう枠を調整してください。";
 }
 window.addEventListener("resize",()=>refreshAll());
